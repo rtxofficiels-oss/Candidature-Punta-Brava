@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulaire de Candidature</title>
+    <style>
+        body { font-family: sans-serif; background: #2c3e50; color: white; display: flex; justify-content: center; padding: 20px; }
+        form { background: #34495e; padding: 20px; border-radius: 8px; width: 100%; max-width: 500px; }
+        input, textarea, button { width: 100%; margin: 10px 0; padding: 10px; border-radius: 4px; border: none; }
+        button { background: #7289da; color: white; cursor: pointer; font-weight: bold; }
+        button:hover { background: #5b6eae; }
+    </style>
+</head>
+<body>
+
+<form id="candideForm">
+    <h2>Rejoindre le groupe</h2>
+    <label>Pseudo Discord :</label>
+    <input type="text" id="username" placeholder="Ex: Jean#1234" required>
+    
+    <label>Âge :</label>
+    <input type="number" id="age" required>
+    
+    <label>Pourquoi nous rejoindre ?</label>
+    <textarea id="motivation" rows="5" required></textarea>
+    
+    <button type="submit">Candidater</button>
+</form>
+
+<script>
+    const webhookURL = "TON_URL_WEBHOOK_ICI";
+
+    document.getElementById('candideForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const data = {
+            embeds: [{
+                title: "Nouvelle Candidature !",
+                color: 5814783,
+                fields: [
+                    { name: "Pseudo", value: document.getElementById('username').value },
+                    { name: "Âge", value: document.getElementById('age').value },
+                    { name: "Motivation", value: document.getElementById('motivation').value }
+                ],
+                footer: { text: "Envoyé depuis GitHub Pages" }
+            }]
+        };
+
+        fetch(webhookURL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        }).then(() => {
+            alert("Candidature envoyée avec succès !");
+            document.getElementById('candideForm').reset();
+        }).catch(err => {
+            alert("Erreur lors de l'envoi.");
+            console.error(err);
+        });
+    });
+</script>
+
+</body>
+</html>
